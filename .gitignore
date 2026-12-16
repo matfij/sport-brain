@@ -1,0 +1,9 @@
+# Personal raw exports (keep private / out of git)
+garmin-export/
+data/raw/
+
+# Node / OS / Editor
+node_modules/
+.DS_Store
+Thumbs.db
+*.log

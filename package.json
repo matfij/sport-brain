@@ -1,0 +1,11 @@
+{
+  "name": "sport-brain",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal training log, planner, and analytics dashboard for running and calisthenics.",
+  "scripts": {
+    "validate": "node scripts/parse-logs.mjs --validate",
+    "build": "node scripts/build-data.mjs"
+  }
+}

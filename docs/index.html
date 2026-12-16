@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sport Brain — Training Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Sport Brain</h1>
+      <p class="subtitle" id="phase-subtitle">Running + Weighted Calisthenics</p>
+    </div>
+    <div class="topbar-meta">
+      <span id="updated-at" class="badge">Loading…</span>
+      <button id="theme-toggle" class="btn-secondary" type="button">Toggle Theme</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpi-grid" id="kpi-grid"></section>
+
+    <section class="charts-grid">
+      <article class="card">
+        <div class="card-header">
+          <h2>Weekly Running Volume (km)</h2>
+          <span class="muted">Target: 60–80 km/wk</span>
+        </div>
+        <div id="weekly-volume-chart" class="chart-box"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h2>RPE &amp; Shoulder Pain Trend</h2>
+          <span class="legend">
+            <span class="dot dot-run"></span>Run RPE
+            <span class="dot dot-gym"></span>Gym RPE
+            <span class="dot dot-pain"></span>Shoulder Pain
+          </span>
+        </div>
+        <div id="trend-chart" class="chart-box"></div>
+      </article>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Training Log</h2>
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all" type="button">All</button>
+          <button class="filter-btn" data-filter="run" type="button">Runs</button>
+          <button class="filter-btn" data-filter="gym" type="button">Gym</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Type</th>
+              <th>Session / Details</th>
+              <th>Volume</th>
+              <th>RPE</th>
+              <th>Check-in</th>
+              <th>Notes &amp; Coach</th>
+            </tr>
+          </thead>
+          <tbody id="log-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
