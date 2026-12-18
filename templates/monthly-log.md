@@ -8,6 +8,7 @@ focus: Short summary of this month's training focus
 
 <!--
 FIXED-SHAPE RULES (parsed by scripts/parse-logs.mjs):
+- Keep entries in reverse chronological order (newest day at the top of the file)
 - Start each day with: ## YYYY-MM-DD (Mon|Tue|Wed|Thu|Fri|Sat|Sun)
 - Allowed subsections: ### Check-in, ### Run, ### Gym, ### Other
 - Keep key: value lines as "- key: value"

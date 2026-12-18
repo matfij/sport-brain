@@ -1,23 +1,23 @@
 {
-  "generatedAt": "2026-12-16T19:02:41.442Z",
+  "generatedAt": "2026-12-18T19:07:32.445Z",
   "months": [
     {
       "month": "2026-12",
       "phase": "shoulder-deload",
       "focus": "Recover shoulder (no push through Dec 31), maintain coach running volume, prep for Jan calisthenics block",
       "file": "logs/2026/2026-12.md",
-      "dayCount": 8
+      "dayCount": 13
     }
   ],
   "summary": {
-    "totalDays": 8,
-    "totalRuns": 8,
-    "totalGyms": 0,
-    "totalRunKm": 103,
+    "totalDays": 13,
+    "totalRuns": 11,
+    "totalGyms": 2,
+    "totalRunKm": 141.3,
     "avgRunRpe": 6.3,
-    "avgGymRpe": null,
-    "avgRested": null,
-    "latestShoulderPain": 1
+    "avgGymRpe": 7.5,
+    "avgRested": 7.5,
+    "latestShoulderPain": 3
   },
   "weekly": [
     {
@@ -37,6 +37,15 @@
       "avgRpe": 6.2,
       "maxShoulderPain": 2,
       "avgRested": null
+    },
+    {
+      "week": "2026-W51",
+      "runKm": 38.3,
+      "runs": 3,
+      "gyms": 2,
+      "avgRpe": 6.8,
+      "maxShoulderPain": 3.5,
+      "avgRested": 7.5
     }
   ],
   "days": [
@@ -235,6 +244,198 @@
           "rpe": 5,
           "notes": "Good day, ran light despite worse conditions.",
           "coach_feedback": "Okej"
+        }
+      ],
+      "gyms": [],
+      "others": []
+    },
+    {
+      "date": "2026-12-14",
+      "weekday": "Mon",
+      "week": "2026-W51",
+      "month": "2026-12",
+      "phase": "shoulder-deload",
+      "checkin": {
+        "rested": 7.5,
+        "shoulder_pain": 3.5,
+        "elbow_pain": 0,
+        "nutrition": "baseline",
+        "satiety": "ok"
+      },
+      "runs": [],
+      "gyms": [
+        {
+          "exercises": [
+            {
+              "name": "Dumbbell Body Row",
+              "sets": "28kg x10 x4",
+              "rpe": 6
+            },
+            {
+              "name": "Box Step-up (60cm, dynamic)",
+              "sets": "+24kg x6/leg x3",
+              "rpe": 8
+            },
+            {
+              "name": "Single-leg Calf Raise",
+              "sets": "+12kg x12/leg x3",
+              "rpe": 6.5
+            },
+            {
+              "name": "Dumbbell Bicep Curl (simultaneous)",
+              "sets": "15kg x10/arm x3",
+              "rpe": null
+            },
+            {
+              "name": "Cable Tricep Extension",
+              "sets": "30-40kg x10-12 x3 (odd pulley transmission)",
+              "rpe": 8
+            },
+            {
+              "name": "Machine Dip (test — aborted)",
+              "sets": "1 partial set (stopped early due to shoulder pain 3.5/10)",
+              "rpe": null
+            }
+          ],
+          "focus": "full-body (shoulder-deload)",
+          "rpe": 7.5,
+          "notes": "Baseline warm-up. Standard rest (~2–3 min main/compounds, ~1 min arms). Right elbow negligible on cable triceps. Tested 1 set of machine dips and stopped early at 3.5/10 shoulder pain before it escalated — confirms shoulder still needs strict zero-push deload."
+        }
+      ],
+      "others": []
+    },
+    {
+      "date": "2026-12-15",
+      "weekday": "Tue",
+      "week": "2026-W51",
+      "month": "2026-12",
+      "phase": "shoulder-deload",
+      "checkin": {
+        "nutrition": "baseline",
+        "satiety": "ok",
+        "weather": "0°C, overcast, light wind (~7 km/h), snow and ice"
+      },
+      "runs": [
+        {
+          "type": "easy",
+          "source": "coach",
+          "planned": "Easy run (swapped with Tue intervals due to icy/snowy surface)",
+          "distance_km": 12.65,
+          "duration_min": 69,
+          "avg_pace": "5:26",
+          "rpe": 4.5,
+          "surface": "snow and ice",
+          "notes": "Great day; swapped intervals with easy run to avoid slip risk on snow/ice. Felt light and strong despite poor footing. Avg HR 151 bpm (Z2)."
+        }
+      ],
+      "gyms": [],
+      "others": []
+    },
+    {
+      "date": "2026-12-16",
+      "weekday": "Wed",
+      "week": "2026-W51",
+      "month": "2026-12",
+      "phase": "shoulder-deload",
+      "checkin": {
+        "nutrition": "baseline",
+        "satiety": "ok",
+        "weather": "indoor treadmill (warm, stagnant air)"
+      },
+      "runs": [
+        {
+          "type": "intervals",
+          "source": "coach",
+          "planned": "WU + 8x1km @ 4:08/km (14.5 km/h) w/ jog recovery + CD",
+          "distance_km": 12.9,
+          "duration_min": 60,
+          "avg_pace": "4:41",
+          "rpe": 8.3,
+          "surface": "treadmill",
+          "notes": "Good day overall, but treadmill morale + warm stagnant air made it tough (should have brought water). Battle from rep 5 onward, held all 8 reps evenly at 14.5 km/h (4:08/km); jog recoveries started at 11 km/h, slowed to 10 km/h. Garmin treadmill distance (12.90 km) slightly under-read true belt distance."
+        }
+      ],
+      "gyms": [],
+      "others": []
+    },
+    {
+      "date": "2026-12-17",
+      "weekday": "Thu",
+      "week": "2026-W51",
+      "month": "2026-12",
+      "phase": "shoulder-deload",
+      "checkin": {
+        "shoulder_pain": 3,
+        "nutrition": "baseline",
+        "satiety": "ok"
+      },
+      "runs": [],
+      "gyms": [
+        {
+          "exercises": [
+            {
+              "name": "Full Front Lever",
+              "sets": "band (thinnest) ~12s x2, BW ~8s x2",
+              "rpe": 9
+            },
+            {
+              "name": "Handstand",
+              "sets": "20-30s x3 (stopped early: shoulder 2-3/10 on less stable attempts)",
+              "rpe": 3
+            },
+            {
+              "name": "Pull-up / Chin-up (neutral & supinated)",
+              "sets": "+16kg x5",
+              "rpe": 5.5
+            },
+            {
+              "name": "Goblet Squat",
+              "sets": "+15kg x10 x3",
+              "rpe": 6
+            },
+            {
+              "name": "Single-leg Calf Raise",
+              "sets": "+10kg x12/leg x3",
+              "rpe": 7
+            },
+            {
+              "name": "Standing Dumbbell Bicep Curl",
+              "sets": "15kg x10/arm x3",
+              "rpe": 9
+            },
+            {
+              "name": "Tricep Kickback",
+              "sets": "12kg x10 x3",
+              "rpe": 8
+            }
+          ],
+          "focus": "full-body (shoulder-deload)",
+          "notes": "Standard warm-up without push-ups or pull-ups. Supersetted full front lever with handstand; stopped HS after 3 sets when shoulder reached 2-3/10 during less stable attempts. Pull-ups/chin-ups had barely noticeable 2.5/10 shoulder awareness. Kept legs moderate ahead of Saturday's 10 km tempo. Short mat stretching cool-down."
+        }
+      ],
+      "others": []
+    },
+    {
+      "date": "2026-12-18",
+      "weekday": "Fri",
+      "week": "2026-W51",
+      "month": "2026-12",
+      "phase": "shoulder-deload",
+      "checkin": {
+        "nutrition": "baseline (post-workout: bread with butter & jam, medium pear, kefir)",
+        "satiety": "ok",
+        "weather": "decent winter conditions, only a few slippery spots"
+      },
+      "runs": [
+        {
+          "type": "easy",
+          "source": "coach",
+          "planned": "15km easy (swapped with Sat 10km tempo; trimmed to ~12.7km to stay fresh)",
+          "distance_km": 12.74,
+          "duration_min": 70,
+          "avg_pace": "5:28",
+          "surface": "mostly clear, a few slippery spots",
+          "notes": "Swapped with Saturday's 10 km tempo as planned and trimmed slightly from 15 km to stay fresher for tomorrow (planning to add an easy Sunday run to make up the distance). Avg HR 152 bpm (Z2). Felt normal; decent conditions with only a few slippery spots."
         }
       ],
       "gyms": [],

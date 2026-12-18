@@ -45,6 +45,7 @@
 - **Half Squats (dynamic for running)**: 70x10, 80x10, 90x10 (~80% intensity), paired with **Single-leg Calf Raises**: 15 kg x12 x3 (~80% intensity).
 - **Back Lever (pull-up attempt)**: 20% pull-up RoM + 8 s hold x3.
 - **Arms**: Bicep curls (15 kg) / Tricep kickbacks (12 kg), 3x8–12.
+- **Default Rest Periods**: ~2–3 min between harder/compound sets (back, chest, legs); ~1 min between smaller isolation sets (biceps, triceps).
 
 ## Near-Term Goals (Late 2026 → 2027)
 1. **Through Dec 31, 2026**: Complete shoulder deload (no push exercises), maintain running volume and pull/leg work.
@@ -53,4 +54,5 @@
    - Progress toward **90-degree HSPU** (only once shoulder is 100% pain-free)
    - Build **Weighted Muscle-ups**
    - Achieve first **Back Lever Pull-up**
+   - Build **Pistol Squats** (full-ROM leg strength + ankle/hip flexibility)
 3. **Running**: Consistent progression under Jakub's 4-session/week plan while managing winter conditions and gym interference.

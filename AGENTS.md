@@ -18,7 +18,7 @@ This repository is the single source of truth for training logs, planning, injur
 
 ### A. Logging a Day / Workout
 1. Open the current month's file: `logs/YYYY/YYYY-MM.md`.
-2. Append or update the `## YYYY-MM-DD (Day)` section following `templates/monthly-log.md`.
+2. Prepend or update the `## YYYY-MM-DD (Day)` section at the top of the file (reverse chronological — newest first) following `templates/monthly-log.md`.
 3. Run `npm run build` to validate the schema and refresh `data/derived/` and `docs/`.
 4. If it was a coach running session, offer a concise 1–2 sentence Polish summary ready to paste to Jakub (matching the user's style: conditions + feel + RPE `/10`).
 
