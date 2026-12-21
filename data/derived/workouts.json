@@ -1,19 +1,19 @@
 {
-  "generatedAt": "2026-12-21T20:38:44.125Z",
+  "generatedAt": "2026-12-21T20:45:30.826Z",
   "months": [
     {
       "month": "2026-12",
       "phase": "shoulder-deload",
       "focus": "Recover shoulder (no push through Dec 31), maintain coach running volume, prep for Jan calisthenics block",
       "file": "logs/2026/2026-12.md",
-      "dayCount": 15
+      "dayCount": 16
     }
   ],
   "summary": {
-    "totalDays": 15,
-    "totalRuns": 12,
+    "totalDays": 16,
+    "totalRuns": 13,
     "totalGyms": 3,
-    "totalRunKm": 155.3,
+    "totalRunKm": 170.1,
     "avgRunRpe": 6.3,
     "avgGymRpe": 7.5,
     "avgRested": 7.5,
@@ -46,6 +46,15 @@
       "avgRpe": 6.5,
       "maxShoulderPain": 4,
       "avgRested": 7.5
+    },
+    {
+      "week": "2026-W52",
+      "runKm": 14.8,
+      "runs": 1,
+      "gyms": 0,
+      "avgRpe": 6.7,
+      "maxShoulderPain": null,
+      "avgRested": null
     }
   ],
   "days": [
@@ -515,6 +524,33 @@
           "notes": "No hangover after Saturday's party, still played it safe. Warm-up included push-ups and pull-ups (shoulder pain <3/10). Lower-back issue returned slightly after a recent bad step; tried sphinx push-ups as back rehab but stopped after 2x10 when shoulder hit 4/10. Finished with rotator cuff band rehab and arms."
         }
       ],
+      "others": []
+    },
+    {
+      "date": "2026-12-21",
+      "weekday": "Mon",
+      "week": "2026-W52",
+      "month": "2026-12",
+      "phase": "shoulder-deload",
+      "checkin": {
+        "nutrition": "baseline",
+        "satiety": "ok",
+        "weather": "8°C, rain, light wind (~4 km/h)"
+      },
+      "runs": [
+        {
+          "type": "intervals",
+          "source": "coach",
+          "planned": "2km WU + 5m stretch + 5-10m drills/skips + 12x600m @ 4:10/km (1:30 jog) + 1km CD",
+          "distance_km": 14.81,
+          "duration_min": 70,
+          "avg_pace": "4:45",
+          "rpe": 6.7,
+          "surface": "wet asphalt (Bielsko-Biała / Wapienica)",
+          "notes": "Good temperature and almost no wind, though irritating rain. Felt a bit off with heavier breathing for the first 3-5 km, then opened up around reps 6-8. Ran all 12x600m faster than 4:10 target (reps 1-8 @ 3:58-4:05/km, closing strong 3:55/3:56/3:51/3:46) with ~200m (~1:05-1:09) jog recoveries; WU 3.20 km @ 5:37, CD 2.20 km @ 5:12. Avg HR 156 bpm / max 179 bpm, 980 kcal, Aerobic TE 4.3 (VO2 Max), Exercise Load 252."
+        }
+      ],
+      "gyms": [],
       "others": []
     }
   ]
