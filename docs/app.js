@@ -232,12 +232,18 @@ function renderLogTable(days, filter) {
 
     if (filter === 'all' || filter === 'run') {
       for (const run of day.runs) {
+        const hrText =
+          run.avg_hr != null
+            ? `${run.avg_hr}${run.max_hr != null ? `/${run.max_hr}` : ''} bpm`
+            : run.max_hr != null
+              ? `max ${run.max_hr} bpm`
+              : '';
         rows.push(`
           <tr>
             <td><strong>${escapeHtml(day.date)}</strong><br><span class="muted">${escapeHtml(day.weekday)}</span></td>
             <td><span class="badge badge-run">Run · ${escapeHtml(run.type || 'run')}</span></td>
             <td>${escapeHtml(run.planned || '—')}</td>
-            <td>${run.distance_km != null ? `${run.distance_km} km` : '—'}${run.avg_pace ? `<br><span class="muted">${escapeHtml(run.avg_pace)}/km</span>` : ''}</td>
+            <td>${run.distance_km != null ? `${run.distance_km} km` : '—'}${run.avg_pace ? `<br><span class="muted">${escapeHtml(run.avg_pace)}/km</span>` : ''}${hrText ? `<br><span class="muted">${escapeHtml(hrText)}</span>` : ''}</td>
             <td>${run.rpe != null ? `<strong>${run.rpe}</strong>/10` : '—'}</td>
             <td>${checkinHtml}</td>
             <td>
