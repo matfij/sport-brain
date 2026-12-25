@@ -42,6 +42,8 @@ FIXED-SHAPE RULES (parsed by scripts/parse-logs.mjs):
 - distance_km: 12.0
 - duration_min: 66
 - avg_pace: 5:30
+- avg_hr: 150
+- max_hr: 165
 - rpe: 5.5
 - surface: asphalt
 - notes:

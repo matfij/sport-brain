@@ -37,3 +37,4 @@ When the user reports current conditions (sleep, restedness, weather/snow/wind, 
 ## Commands
 - `npm run validate` — Parse and validate all monthly logs without writing output.
 - `npm run build` — Validate logs and regenerate `data/derived/workouts.json`, `docs/data.json`, and `docs/data.js`.
+- `npm run import:run -- <file>` — Parse a single Garmin session (`.fit`, `.zip`, `.csv`, `.tcx`; or auto-pick latest in `data/raw/`) into a `### Run` block (pass `--write` to insert into `logs/YYYY/YYYY-MM.md` and rebuild).

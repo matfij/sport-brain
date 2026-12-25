@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-12-22T09:55:55.360Z",
+  "generatedAt": "2026-12-25T19:54:02.485Z",
   "months": [
     {
       "month": "2026-12",
       "phase": "shoulder-deload",
       "focus": "Recover shoulder (no push through Dec 31), maintain coach running volume, prep for Jan calisthenics block",
       "file": "logs/2026/2026-12.md",
-      "dayCount": 17
+      "dayCount": 20
     }
   ],
   "summary": {
-    "totalDays": 17,
-    "totalRuns": 13,
+    "totalDays": 20,
+    "totalRuns": 16,
     "totalGyms": 3,
-    "totalRunKm": 170.1,
-    "avgRunRpe": 6.3,
-    "avgRunHr": 156.8,
+    "totalRunKm": 210.2,
+    "avgRunRpe": 6.2,
+    "avgRunHr": 154.9,
     "avgGymRpe": 7.5,
     "avgRested": 7.5,
     "latestShoulderPain": 0
@@ -53,11 +53,11 @@
     },
     {
       "week": "2026-W52",
-      "runKm": 14.8,
-      "runs": 1,
+      "runKm": 54.9,
+      "runs": 4,
       "gyms": 0,
-      "avgRpe": 6.7,
-      "avgRunHr": 156,
+      "avgRpe": 5.8,
+      "avgRunHr": 153.3,
       "maxShoulderPain": 0,
       "avgRested": null
     }
@@ -572,6 +572,43 @@
       "phase": "shoulder-deload",
       "checkin": {
         "shoulder_pain": 0,
+        "back_pain": 1,
+        "nutrition": "baseline",
+        "satiety": "ok",
+        "weather": "good conditions, light rain"
+      },
+      "runs": [
+        {
+          "type": "easy",
+          "source": "coach",
+          "planned": "12km @ 5:30/km",
+          "distance_km": 12.05,
+          "duration_min": 66,
+          "avg_pace": "5:28",
+          "avg_hr": 146,
+          "max_hr": 159,
+          "rpe": 4,
+          "surface": "wet asphalt (hometown rolling route, Bielsko-Biała)",
+          "notes": "Good conditions, only light rain; rolling hometown route with more elevation gain (108 m ascent) than usual flat Kraków runs. Started a bit off as usual; felt lower back slightly more getting up from a short post-dinner nap and briefly on one downhill, then it faded into a pleasant warm sensation. By the end the run felt smooth and easy again. Garmin summary: 1:05:58, 821 kcal, Aerobic TE 3.3, Exercise Load 116, avg cadence 164 spm, ascent 108 m."
+        }
+      ],
+      "gyms": [],
+      "others": [
+        {
+          "type": "rehab & mobility",
+          "rpe": 4,
+          "notes": "Morning rehab circuit: band pull-aparts (small band) 2x12 (RPE 5, engaging & good feel) + scapular pull-ups 2x10 (RPE 3); cat-cow 2x80-90s + bird-dog 2x90s (RPE 3.5; funny/pleasant mix of warmth, mild tightness, slight itch in back, zero pain); deep squat hold 2x45s (engaging given limited flexibility, nice warmth in back)."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "weekday": "Wed",
+      "week": "2026-W52",
+      "month": "2026-12",
+      "phase": "shoulder-deload",
+      "checkin": {
+        "shoulder_pain": 0,
         "back_pain": 0,
         "nutrition": "baseline",
         "satiety": "ok"
@@ -582,7 +619,77 @@
         {
           "type": "rehab & mobility",
           "rpe": 4,
-          "notes": "Morning rehab circuit: band pull-aparts (small band) 2x12 (RPE 5, engaging & good feel) + scapular pull-ups 2x10 (RPE 3); cat-cow 2x80-90s + bird-dog 2x90s (RPE 3.5; funny/pleasant mix of warmth, mild tightness, slight itch in back, zero pain); deep squat hold 2x45s (engaging given limited flexibility, nice warmth in back)."
+          "notes": "Morning rehab circuit bumped to 3 sets each (same exercises as Dec 22): band pull-aparts (small band) 3x12 + scapular pull-ups 3x10; cat-cow 3x80-90s + bird-dog 3x90s; deep squat hold 3x45s. Zero shoulder pain; lower back still had a mild pleasant tingling/warmth sensation, noticeably less than Tuesday. Rested in the evening (no run or strength)."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "weekday": "Thu",
+      "week": "2026-W52",
+      "month": "2026-12",
+      "phase": "shoulder-deload",
+      "checkin": {
+        "shoulder_pain": 0,
+        "back_pain": 0,
+        "nutrition": "holiday (~125% calories)",
+        "satiety": "full",
+        "nutrition_notes": "Christmas Eve (Wigilia) meals — vegetable salad, cabbage & mushroom pierogi, homemade roasted ham sandwiches, kutia, cheesecake, borscht with mushroom uszka, żurek with mushrooms and potatoes.",
+        "weather": "rain, puddles, light-to-moderate wind"
+      },
+      "runs": [
+        {
+          "type": "tempo",
+          "source": "coach",
+          "planned": "2km WU + 5m stretch + 5-10m drills/skips + 10km @ 4:30/km + 1km CD",
+          "distance_km": 13.95,
+          "duration_min": 65,
+          "avg_pace": "4:40",
+          "avg_hr": 166,
+          "max_hr": 183,
+          "rpe": 7,
+          "surface": "wet track / asphalt (Bielsko-Biała / Wapienica stadium)",
+          "notes": "Christmas Eve tempo on the track (same venue as Monday's intervals). Rain, puddles, and some wind, but better conditions than last Saturday's tempo and noticeably easier effort (RPE 7 vs 7.9) despite faster pace and lower HR. Splits: WU 2.50 km @ 5:29/km (avg HR 144 / max 157 bpm), Tempo 10.00 km in 44:06 @ 4:24/km (avg HR 174 / max 183 bpm), CD 1.45 km @ 5:07/km (avg HR 155 / max 180 bpm). Garmin summary: 1:05:13, 954 kcal, Aerobic TE 5, Exercise Load 293, avg cadence 168 spm, ascent 120 m."
+        }
+      ],
+      "gyms": [],
+      "others": []
+    },
+    {
+      "date": "2026-12-25",
+      "weekday": "Fri",
+      "week": "2026-W52",
+      "month": "2026-12",
+      "phase": "shoulder-deload",
+      "checkin": {
+        "shoulder_pain": 0,
+        "back_pain": 0,
+        "nutrition": "holiday (~125% calories)",
+        "satiety": "full",
+        "nutrition_notes": "Christmas meals — vegetable salad, cabbage & mushroom pierogi, homemade roasted ham sandwiches, kutia, cheesecake, borscht with mushroom uszka, żurek with mushrooms and potatoes.",
+        "weather": "good conditions, no significant rain or wind"
+      },
+      "runs": [
+        {
+          "type": "easy",
+          "source": "coach",
+          "planned": "15km @ 5:30/km",
+          "distance_km": 14.04,
+          "duration_min": 76,
+          "avg_pace": "5:24",
+          "avg_hr": 145,
+          "max_hr": 157,
+          "rpe": 5.5,
+          "surface": "asphalt (hometown rolling route, Bielsko-Biała)",
+          "notes": "Good conditions with no noticeable rain or wind; 14.04 km easy run (Run 4 of W52, slightly trimmed from 15 km) on rolling hometown route (108 m ascent). Felt solid on holiday fueling. Garmin summary: 1:15:43, 943 kcal, Aerobic TE 3.4, Exercise Load 129, avg cadence 166 spm, ascent 108 m."
+        }
+      ],
+      "gyms": [],
+      "others": [
+        {
+          "type": "rehab & mobility",
+          "rpe": 4,
+          "notes": "Morning rehab circuit (3 sets each, same as Dec 23): band pull-aparts (small band) 3x12 + scapular pull-ups 3x10; cat-cow 3x80-90s + bird-dog 3x90s; deep squat hold 3x45s. Zero shoulder or back pain."
         }
       ]
     }

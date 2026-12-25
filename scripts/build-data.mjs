@@ -19,6 +19,7 @@ function avg(arr) {
 function buildAggregates(days) {
   const weeklyMap = new Map();
   const runRpes = [];
+  const runHrs = [];
   const gymRpes = [];
   const restedScores = [];
   let totalRunKm = 0;
@@ -34,6 +35,7 @@ function buildAggregates(days) {
         runs: 0,
         gyms: 0,
         rpes: [],
+        runHrs: [],
         shoulderPains: [],
         rested: [],
       });
@@ -60,6 +62,10 @@ function buildAggregates(days) {
         runRpes.push(run.rpe);
         w.rpes.push(run.rpe);
       }
+      if (typeof run.avg_hr === 'number') {
+        runHrs.push(run.avg_hr);
+        w.runHrs.push(run.avg_hr);
+      }
     }
 
     for (const gym of day.gyms) {
@@ -80,6 +86,7 @@ function buildAggregates(days) {
       runs: w.runs,
       gyms: w.gyms,
       avgRpe: avg(w.rpes),
+      avgRunHr: avg(w.runHrs),
       maxShoulderPain: w.shoulderPains.length ? Math.max(...w.shoulderPains) : null,
       avgRested: avg(w.rested),
     }));
@@ -91,6 +98,7 @@ function buildAggregates(days) {
       totalGyms,
       totalRunKm: round1(totalRunKm),
       avgRunRpe: avg(runRpes),
+      avgRunHr: avg(runHrs),
       avgGymRpe: avg(gymRpes),
       avgRested: avg(restedScores),
       latestShoulderPain,

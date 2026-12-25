@@ -13,7 +13,7 @@ const VALID_RUN_SOURCES = new Set(['coach', 'self']);
 
 const NUMERIC_FIELDS = {
   checkin: new Set(['sleep_h', 'rested', 'weight_kg', 'shoulder_pain', 'elbow_pain', 'back_pain']),
-  run: new Set(['distance_km', 'duration_min', 'rpe']),
+  run: new Set(['distance_km', 'duration_min', 'rpe', 'avg_hr', 'max_hr']),
   gym: new Set(['duration_min', 'rpe']),
   other: new Set(['duration_min', 'rpe']),
 };
@@ -85,6 +85,15 @@ export function parseMonthlyFile(filePath) {
     if (currentSection.kind === 'checkin') {
       currentDay.checkin = { ...currentDay.checkin, ...currentSection.data };
     } else if (currentSection.kind === 'run') {
+      if (
+        typeof currentSection.data.avg_hr === 'number' &&
+        typeof currentSection.data.max_hr === 'number' &&
+        currentSection.data.max_hr < currentSection.data.avg_hr
+      ) {
+        errors.push(
+          `${relPath} (${currentDay.date}): max_hr (${currentSection.data.max_hr}) cannot be lower than avg_hr (${currentSection.data.avg_hr})`
+        );
+      }
       currentDay.runs.push(currentSection.data);
     } else if (currentSection.kind === 'gym') {
       currentDay.gyms.push(currentSection.data);
@@ -192,6 +201,9 @@ export function parseMonthlyFile(filePath) {
       }
       if (currentSection.kind === 'run' && key === 'type' && !VALID_RUN_TYPES.has(value)) {
         errors.push(`${relPath}:${lineNo}: run type must be one of ${[...VALID_RUN_TYPES].join(', ')} (got '${value}')`);
+      }
+      if (currentSection.kind === 'run' && (key === 'avg_hr' || key === 'max_hr') && (value < 30 || value > 240)) {
+        errors.push(`${relPath}:${lineNo}: ${key} must be 30–240 bpm (got ${value})`);
       }
       if (currentSection.kind === 'run' && key === 'source' && !VALID_RUN_SOURCES.has(value)) {
         errors.push(`${relPath}:${lineNo}: run source must be one of ${[...VALID_RUN_SOURCES].join(', ')} (got '${value}')`);
