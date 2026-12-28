@@ -36,3 +36,5 @@
 - **Guardrails**:
   - Avoid asymmetric high-torque lateral spine loading (especially human flag on the sensitive side).
   - Keep strict bracing on weighted calisthenics and squats; stop immediately if sharp or radiating lower-back pain appears.
+  - **Passive decompression / dead hangs**: During acute disc-like flares, full passive hanging decompression previously triggered severe rebound pain (7–8/10, difficulty walking afterward). Avoid full passive dead hangs during acute flares; if hanging when only mildly tense, keep sets short (10–15 s), keep feet lightly supported or brace gently before stepping down, and prefer walking or 90/90 supine unloading instead.
+  - **Prolonged static flexion**: Even with decent posture (no hunching), sustained forward leaning (e.g., 40–50 min over a table) can trigger a flare — break up long seated/leaning stretches every 15–20 min.
