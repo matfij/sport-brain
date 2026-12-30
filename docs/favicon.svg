@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="sb-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#a78bfa" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="#0f172a" stroke="#334155" stroke-width="2.5" />
+  <!-- Left hemisphere (Run - cyan) -->
+  <path
+    d="M30 14c-7 0-12 4.5-13 10.5-3.2 1.8-5 5.2-5 9 0 5.8 4.4 10.5 10 11 1.5 3.3 4.6 5.5 8 5.5"
+    fill="none"
+    stroke="#38bdf8"
+    stroke-width="4.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Right hemisphere (Gym - violet) -->
+  <path
+    d="M34 14c7 0 12 4.5 13 10.5 3.2 1.8 5 5.2 5 9 0 5.8-4.4 10.5-10 11-1.5 3.3-4.6 5.5-8 5.5"
+    fill="none"
+    stroke="#a78bfa"
+    stroke-width="4.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Athletic pulse line through center -->
+  <polyline
+    points="17,33 25,33 29,22 35,43 39,33 47,33"
+    fill="none"
+    stroke="url(#sb-grad)"
+    stroke-width="4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

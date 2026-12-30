@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sport Brain — Training Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -24,19 +25,22 @@
     <section class="charts-grid">
       <article class="card">
         <div class="card-header">
-          <h2>Weekly Running Volume (km)</h2>
-          <span class="muted">Target: 60–80 km/wk</span>
+          <h2>Weekly Volume</h2>
+          <span class="legend">
+            <span class="dot dot-run"></span>Run (km)
+            <span class="dot dot-gym"></span>Gym (t)
+          </span>
         </div>
         <div id="weekly-volume-chart" class="chart-box"></div>
       </article>
 
       <article class="card">
         <div class="card-header">
-          <h2>RPE &amp; Shoulder Pain Trend</h2>
+          <h2>RPE &amp; Pain Trend</h2>
           <span class="legend">
             <span class="dot dot-run"></span>Run RPE
             <span class="dot dot-gym"></span>Gym RPE
-            <span class="dot dot-pain"></span>Shoulder Pain
+            <span class="dot dot-pain"></span>Injury Pain
           </span>
         </div>
         <div id="trend-chart" class="chart-box"></div>
@@ -68,6 +72,7 @@
           <tbody id="log-tbody"></tbody>
         </table>
       </div>
+      <div class="pagination" id="log-pagination"></div>
     </section>
   </main>
 
