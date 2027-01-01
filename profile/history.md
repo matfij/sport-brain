@@ -15,7 +15,7 @@ This file captures long-term athletic background, multi-year volume trends, and 
 
 ## Garmin Multi-Year Summary (Dec 2022 – Dec 2026)
 
-*Derived from `garmin-export/` (1,376 total logged activities from 2022-12-05 to 2026-12-15; note that Garmin strength counts are approximate).*
+*Derived from `data/garmin-export/` (1,376 total logged activities from 2022-12-05 to 2026-12-15; note that Garmin strength counts are approximate).*
 
 ### Yearly Volume & Frequency
 

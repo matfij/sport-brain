@@ -39,7 +39,7 @@ node .agents/skills/form-check/scripts/compress-video.mjs "C:\Users\mateu\Downlo
 
 > **Sandbox note (Windows)**: Accessing `Downloads` outside the workspace
 > requires running the command with elevated filesystem access, or copying the
-> raw clip into `data/raw/` first.
+> raw clip into `data/videos/` first.
 
 ### 2. Inspect Context & Guardrails
 Before giving feedback, read:
@@ -72,7 +72,7 @@ compressed clip locally in `data/videos/YYYY-MM/` (gitignored) or delete it:
     never bloat git history — but note they are **local-only** (not backed up by
     `git push`).
   - Rename kept clips clearly (e.g., `2026-12-31_weighted-chinup-70kg-pr.mp4`)
-    so they are easy to reference from `logs/YYYY/YYYY-MM.md`.
+    so they are easy to reference from `training/logs/YYYY/YYYY-MM.md`.
 - **Delete after review** when it's a routine one-off set with no future
   comparison value, or if the user already archives clips elsewhere (e.g.,
   Google Photos / iCloud).

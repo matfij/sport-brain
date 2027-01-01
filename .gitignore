@@ -1,7 +1,6 @@
-# Personal raw exports & local form-check videos (keep private / out of git)
-garmin-export/
-data/raw/
-data/videos/
+# Private local data: Garmin exports, single-run drops, form-check videos.
+# Everything under data/ stays out of git.
+data/
 
 # Node / OS / Editor
 node_modules/

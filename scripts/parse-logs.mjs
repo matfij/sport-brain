@@ -5,11 +5,12 @@ import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
-const LOGS_DIR = path.join(ROOT_DIR, 'logs');
+const LOGS_DIR = path.join(ROOT_DIR, 'training', 'logs');
 
 const VALID_SATIETY = new Set(['under', 'ok', 'full', 'bloated']);
 const VALID_RUN_TYPES = new Set(['easy', 'hills', 'intervals', 'tempo', 'long', 'race', 'recovery']);
 const VALID_RUN_SOURCES = new Set(['coach', 'self']);
+const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
 const NUMERIC_FIELDS = {
   checkin: new Set(['sleep_h', 'rested', 'weight_kg', 'shoulder_pain', 'elbow_pain', 'back_pain']),
@@ -67,6 +68,7 @@ export function parseMonthlyFile(filePath) {
   const relPath = path.relative(ROOT_DIR, filePath);
   const raw = fs.readFileSync(filePath, 'utf8');
   const { meta, body } = parseFrontmatter(raw);
+  const lineOffset = raw.slice(0, raw.length - body.length).split(/\r?\n/).length - 1;
   const errors = [];
   const days = [];
 
@@ -79,6 +81,7 @@ export function parseMonthlyFile(filePath) {
   let currentSection = null; // { kind: 'checkin'|'run'|'gym'|'other', data: {} }
   let inExercises = false;
   let inHtmlComment = false;
+  const seenDates = new Map();
 
   const commitSection = () => {
     if (!currentDay || !currentSection) return;
@@ -105,7 +108,7 @@ export function parseMonthlyFile(filePath) {
   };
 
   for (let i = 0; i < lines.length; i++) {
-    const lineNo = i + 1;
+    const lineNo = i + 1 + lineOffset;
     const line = lines[i];
 
     if (line.trim().startsWith('<!--')) inHtmlComment = true;
@@ -119,6 +122,21 @@ export function parseMonthlyFile(filePath) {
       commitSection();
       const date = dayMatch[1];
       const weekday = dayMatch[2] ? dayMatch[2].trim() : '';
+      if (Number.isNaN(Date.parse(`${date}T00:00:00Z`))) {
+        errors.push(`${relPath}:${lineNo}: invalid date '${date}'`);
+      } else {
+        if (meta.month && date.slice(0, 7) !== meta.month) {
+          errors.push(`${relPath}:${lineNo}: ${date} does not belong to month ${meta.month}`);
+        }
+        const expected = WEEKDAYS[new Date(`${date}T00:00:00Z`).getUTCDay()];
+        if (weekday && weekday.slice(0, 3).toLowerCase() !== expected.toLowerCase()) {
+          errors.push(`${relPath}:${lineNo}: ${date} is a ${expected}, not '${weekday}'`);
+        }
+      }
+      if (seenDates.has(date)) {
+        errors.push(`${relPath}:${lineNo}: duplicate day section for ${date} (first at line ${seenDates.get(date)})`);
+      }
+      seenDates.set(date, lineNo);
       currentDay = {
         date,
         weekday,

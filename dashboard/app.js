@@ -8,7 +8,7 @@ const SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'S
       data = await res.json();
     } catch {
       document.getElementById('kpi-grid').innerHTML =
-        '<div class="empty-state">No data found. Run <code>npm run build</code> to generate docs/data.js.</div>';
+        '<div class="empty-state">No data found. Run <code>npm run build</code> to generate dashboard/data.js.</div>';
       return;
     }
   }

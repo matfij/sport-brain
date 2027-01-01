@@ -7,8 +7,8 @@ import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
-const LOGS_DIR = path.join(ROOT_DIR, 'logs');
-const RAW_DIR = path.join(ROOT_DIR, 'data', 'raw');
+const LOGS_DIR = path.join(ROOT_DIR, 'training', 'logs');
+const RAW_DIR = path.join(ROOT_DIR, 'data', 'runs');
 
 const FIT_EPOCH_MS = Date.UTC(1989, 11, 31, 0, 0, 0);
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -38,7 +38,7 @@ function printHelp() {
 
 Usage:
   npm run import:run -- <file> [options]
-  npm run import:run -- [options]          (auto-picks newest file in data/raw/)
+  npm run import:run -- [options]          (auto-picks newest file in data/runs/)
 
 Supported files:
   .fit   Garmin FIT activity file
@@ -47,7 +47,7 @@ Supported files:
   .tcx   Garmin Connect "Export to TCX" XML
 
 Options:
-  --write                 Insert/update the run in logs/YYYY/YYYY-MM.md and run build
+  --write                 Insert/update the run in training/logs/YYYY/YYYY-MM.md and run build
   --force                 Overwrite existing ### Run on that date (with --write)
   --date YYYY-MM-DD       Override date (useful for Splits CSV which omits date)
   --type <type>           easy | hills | intervals | tempo | long | race | recovery
