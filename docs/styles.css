@@ -12,20 +12,6 @@
   --ok: #34d399;
 }
 
-body.light {
-  color-scheme: light;
-  --bg: #f8fafc;
-  --surface: #ffffff;
-  --surface-alt: #f1f5f9;
-  --border: #e2e8f0;
-  --text: #0f172a;
-  --muted: #64748b;
-  --accent: #0284c7;
-  --gym: #7c3aed;
-  --pain: #dc2626;
-  --ok: #059669;
-}
-
 * {
   box-sizing: border-box;
 }
@@ -166,8 +152,8 @@ body {
   font-size: 0.78rem;
   line-height: 1.45;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
-  min-width: 155px;
-  max-width: 240px;
+  min-width: 165px;
+  max-width: 270px;
 }
 
 .chart-tooltip.visible {

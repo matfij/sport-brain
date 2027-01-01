@@ -13,14 +13,6 @@ const SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'S
     }
   }
 
-  // Theme toggle
-  const toggleBtn = document.getElementById('theme-toggle');
-  if (localStorage.getItem('sb-theme') === 'light') document.body.classList.add('light');
-  toggleBtn.addEventListener('click', () => {
-    document.body.classList.toggle('light');
-    localStorage.setItem('sb-theme', document.body.classList.contains('light') ? 'light' : 'dark');
-  });
-
   // Header metadata
   const latestMonth = data.months[data.months.length - 1];
   if (latestMonth) {
@@ -32,7 +24,7 @@ const SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'S
     `Updated ${genDate.toLocaleDateString()} ${genDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
 
   renderKpis(data);
-  renderWeeklyVolumeChart(data.weekly);
+  renderWeeklyVolumeChart(data.weekly, data.days);
   renderTrendChart(data.days);
 
   const logState = { filter: 'all', page: 1, pageSize: 5 };
@@ -248,11 +240,18 @@ function renderKpis(data) {
     .join('');
 }
 
-function renderWeeklyVolumeChart(weekly) {
+function renderWeeklyVolumeChart(weekly, days = []) {
   const el = document.getElementById('weekly-volume-chart');
   if (!weekly.length) {
     el.innerHTML = '<div class="empty-state">No weekly data yet.</div>';
     return;
+  }
+
+  const daysByWeek = new Map();
+  for (const d of days) {
+    if (!d.week) continue;
+    if (!daysByWeek.has(d.week)) daysByWeek.set(d.week, []);
+    daysByWeek.get(d.week).push(d);
   }
 
   const width = 520;
@@ -274,6 +273,59 @@ function renderWeeklyVolumeChart(weekly) {
   const yForT = (t) => pad.top + innerH - (t / maxT) * innerH;
   const ticks = [0, 0.25, 0.5, 0.75, 1];
 
+  const weekMeta = weekly.map((w, i) => {
+    const groupX = pad.left + i * step + (step - groupW) / 2;
+    const centerX = pad.left + i * step + step / 2;
+    const wDays = daysByWeek.get(w.week) || [];
+
+    const runTypeCounts = new Map();
+    const runRpes = [];
+    let longestRun = 0;
+    const gymRpes = [];
+    let gymDurationMin = 0;
+    let maxPain = null;
+
+    for (const d of wDays) {
+      for (const r of d.runs || []) {
+        const t = (r.type || 'run').toLowerCase();
+        runTypeCounts.set(t, (runTypeCounts.get(t) || 0) + 1);
+        if (typeof r.rpe === 'number') runRpes.push(r.rpe);
+        if (typeof r.distance_km === 'number' && r.distance_km > longestRun) longestRun = r.distance_km;
+      }
+      for (const g of d.gyms || []) {
+        if (typeof g.rpe === 'number') gymRpes.push(g.rpe);
+        if (typeof g.duration_min === 'number') gymDurationMin += g.duration_min;
+      }
+      for (const p of getDayPains(d.checkin)) {
+        if (maxPain == null || p.value > maxPain) maxPain = p.value;
+      }
+    }
+
+    const avgOf = (arr) => (arr.length ? Math.round((arr.reduce((a, b) => a + b, 0) / arr.length) * 10) / 10 : null);
+    const dates = wDays.map((d) => d.date).filter(Boolean).sort();
+    const dateRange =
+      dates.length > 1
+        ? `${formatShortDate(dates[0])} – ${formatShortDate(dates[dates.length - 1])}`
+        : dates.length === 1
+          ? formatShortDate(dates[0])
+          : '';
+
+    return {
+      w,
+      idx: i,
+      colX: pad.left + i * step,
+      groupX,
+      centerX,
+      dateRange,
+      runTypes: [...runTypeCounts.entries()].map(([t, c]) => `${c} ${t}`),
+      avgRunRpe: avgOf(runRpes),
+      longestRun: longestRun > 0 ? Math.round(longestRun * 10) / 10 : null,
+      avgGymRpe: avgOf(gymRpes),
+      gymDurationMin: gymDurationMin > 0 ? Math.round(gymDurationMin) : null,
+      maxPain: maxPain ?? w.maxShoulderPain ?? null,
+    };
+  });
+
   const svg = `
     <svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Weekly running and gym volume">
       ${ticks
@@ -289,9 +341,10 @@ function renderWeeklyVolumeChart(weekly) {
           <text x="${width - pad.right + 8}" y="${y + 4}" text-anchor="start" font-size="10.5" fill="var(--gym)" opacity="0.85">${tVal}t</text>`;
         })
         .join('')}
-      ${weekly
-        .map((w, i) => {
-          const groupX = pad.left + i * step + (step - groupW) / 2;
+      <rect class="vol-highlight" x="0" y="${pad.top - 4}" width="${Math.max(groupW + 12, step - 6)}" height="${innerH + 4}" rx="6"
+            fill="var(--text)" fill-opacity="0.06" visibility="hidden" />
+      ${weekMeta
+        .map(({ w, groupX }) => {
           const runX = groupX;
           const gymX = groupX + barW + pairGap;
 
@@ -306,19 +359,15 @@ function renderWeeklyVolumeChart(weekly) {
           const runBar =
             runKm > 0
               ? `
-            <rect x="${runX}" y="${runY}" width="${barW}" height="${runH}" rx="4" fill="var(--accent)">
-              <title>${escapeHtml(w.week)}: ${runKm} km (${w.runs} runs)</title>
-            </rect>
+            <rect x="${runX}" y="${runY}" width="${barW}" height="${runH}" rx="4" fill="var(--accent)" />
             <text x="${runX + barW / 2}" y="${runY - 5}" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--text)">${runKm}</text>`
               : '';
 
           const gymBar =
             gymT > 0
               ? `
-            <rect x="${gymX}" y="${gymY}" width="${barW}" height="${gymH}" rx="4" fill="var(--gym)">
-              <title>${escapeHtml(w.week)}: ${gymT} t (${w.gyms} gym, ${w.gymSets || 0} sets)</title>
-            </rect>
-            <text x="${gymX + barW / 2}" y="${gymY - 5}" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--gym)">${gymT}t</text>`
+            <rect x="${gymX}" y="${gymY}" width="${barW}" height="${gymH}" rx="4" fill="var(--gym)" />
+            <text x="${gymX + barW / 2}" y="${gymY - 5}" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--text)">${gymT}t</text>`
               : '';
 
           return `
@@ -327,8 +376,112 @@ function renderWeeklyVolumeChart(weekly) {
             <text x="${groupX + groupW / 2}" y="${height - 12}" text-anchor="middle" font-size="11" fill="var(--muted)">${w.week.slice(5)}</text>`;
         })
         .join('')}
-    </svg>`;
+      <rect class="vol-hit" x="${pad.left}" y="${pad.top}" width="${innerW}" height="${innerH}" fill="transparent" style="cursor:pointer" />
+    </svg>
+    <div class="chart-tooltip" id="volume-tooltip"></div>`;
   el.innerHTML = svg;
+
+  const svgEl = el.querySelector('svg');
+  const hitEl = el.querySelector('.vol-hit');
+  const highlight = el.querySelector('.vol-highlight');
+  const tooltip = el.querySelector('#volume-tooltip');
+  const highlightW = Math.max(groupW + 12, step - 6);
+  let activeIdx = -1;
+
+  const buildTooltipHtml = (m) => {
+    const { w } = m;
+    const header = `${escapeHtml(w.week)}${m.dateRange ? ` <span class="muted">· ${escapeHtml(m.dateRange)}</span>` : ''}`;
+    const rows = [];
+
+    if (w.runs > 0 || (w.runKm || 0) > 0) {
+      const runLabel = `${w.runs} ${w.runs === 1 ? 'run' : 'runs'}`;
+      rows.push(
+        `<div class="chart-tooltip-row"><span class="dot dot-run"></span><span>Run <strong style="color:var(--text)">${w.runKm} km</strong> (${escapeHtml(runLabel)})</span></div>`
+      );
+      const runMix = [];
+      if (m.runTypes.length) runMix.push(m.runTypes.join(', '));
+      if (m.longestRun != null && w.runs > 1) runMix.push(`longest ${m.longestRun} km`);
+      if (runMix.length) {
+        rows.push(`<div class="chart-tooltip-sub">${escapeHtml(runMix.join(' · '))}</div>`);
+      }
+      const runStats = [];
+      if (m.avgRunRpe != null) {
+        runStats.push(`Avg RPE <strong style="color:${rpeColor(m.avgRunRpe, 'run')}">${m.avgRunRpe}</strong>/10`);
+      }
+      if (w.avgRunHr != null) {
+        runStats.push(`${escapeHtml(w.avgRunHr)} bpm`);
+      }
+      if (runStats.length) {
+        rows.push(`<div class="chart-tooltip-sub">${runStats.join(' · ')}</div>`);
+      }
+    }
+
+    if (w.gyms > 0) {
+      const gymLabel = `${w.gyms} ${w.gyms === 1 ? 'session' : 'sessions'}`;
+      rows.push(
+        `<div class="chart-tooltip-row"><span class="dot dot-gym"></span><span>Gym <strong style="color:var(--text)">${w.gymTonnes} t</strong> (${escapeHtml(gymLabel)})</span></div>`
+      );
+      const gymVol = [];
+      if (w.gymSets) gymVol.push(`${w.gymSets} sets`);
+      if (w.gymVolumeKg) gymVol.push(`${Number(w.gymVolumeKg).toLocaleString()} kg`);
+      if (m.gymDurationMin) gymVol.push(`${m.gymDurationMin} min`);
+      if (gymVol.length) {
+        rows.push(`<div class="chart-tooltip-sub">${escapeHtml(gymVol.join(' · '))}</div>`);
+      }
+      if (m.avgGymRpe != null) {
+        rows.push(
+          `<div class="chart-tooltip-sub">Avg RPE <strong style="color:${rpeColor(m.avgGymRpe, 'gym')}">${m.avgGymRpe}</strong>/10</div>`
+        );
+      }
+    }
+
+    const metaBits = [];
+    if (w.avgRested != null) metaBits.push(`Rested ${escapeHtml(w.avgRested)}/10`);
+    if (m.maxPain != null) {
+      metaBits.push(`Max pain <strong style="color:${painColor(m.maxPain)}">${m.maxPain}</strong>/10`);
+    }
+    if (metaBits.length) {
+      const painDot = m.maxPain != null && m.maxPain > 0 ? '<span class="dot dot-pain"></span>' : '';
+      rows.push(`<div class="chart-tooltip-row">${painDot}<span>${metaBits.join(' · ')}</span></div>`);
+    }
+
+    return `<div class="chart-tooltip-date">${header}</div>${rows.join('')}`;
+  };
+
+  const setActive = (idx) => {
+    if (idx === activeIdx) return;
+    activeIdx = idx;
+
+    if (idx < 0) {
+      highlight.setAttribute('visibility', 'hidden');
+      tooltip.classList.remove('visible');
+      return;
+    }
+
+    const m = weekMeta[idx];
+    highlight.setAttribute('x', m.centerX - highlightW / 2);
+    highlight.setAttribute('visibility', 'visible');
+
+    tooltip.innerHTML = buildTooltipHtml(m);
+    tooltip.classList.add('visible');
+
+    const boxRect = el.getBoundingClientRect();
+    const pxX = (m.centerX / width) * boxRect.width;
+    const tipW = tooltip.offsetWidth || 200;
+    const placeLeft = pxX + tipW + 18 > boxRect.width;
+    const left = placeLeft ? Math.max(4, pxX - tipW - 14) : Math.min(boxRect.width - tipW - 4, pxX + 14);
+    tooltip.style.transform = `translate(${Math.round(left)}px, 12px)`;
+  };
+
+  hitEl.addEventListener('pointermove', (e) => {
+    const rect = svgEl.getBoundingClientRect();
+    const svgX = ((e.clientX - rect.left) / rect.width) * width;
+    const rawIdx = Math.floor((svgX - pad.left) / step);
+    const clamped = Math.max(0, Math.min(weekMeta.length - 1, rawIdx));
+    setActive(clamped);
+  });
+
+  hitEl.addEventListener('pointerleave', () => setActive(-1));
 }
 
 function getDayPains(checkin) {
@@ -454,7 +607,14 @@ function renderTrendChart(days) {
 
     if (m.run?.rpe != null) {
       const rColor = rpeColor(m.run.rpe, 'run', m.run.type);
-      const extra = [m.run.type, m.run.distance_km != null ? `${m.run.distance_km} km` : ''].filter(Boolean).join(', ');
+      const extra = [
+        m.run.type,
+        m.run.distance_km != null ? `${m.run.distance_km} km` : '',
+        m.run.avg_pace ? `${m.run.avg_pace}/km` : '',
+        m.run.avg_hr != null ? `${m.run.avg_hr} bpm` : '',
+      ]
+        .filter(Boolean)
+        .join(' · ');
       rows.push(
         `<div class="chart-tooltip-row"><span class="dot dot-run"></span><span>Run RPE <strong style="color:${rColor}">${m.run.rpe}</strong>/10</span></div>` +
           (extra ? `<div class="chart-tooltip-sub">${escapeHtml(extra)}</div>` : '')
@@ -464,9 +624,17 @@ function renderTrendChart(days) {
     if (m.gym?.rpe != null) {
       const gColor = rpeColor(m.gym.rpe, 'gym');
       const splitHtml = formatRpeSplitHtml(m.gym.rpeSplit, ', ');
+      const gymVol = [
+        m.gym.sets ? `${m.gym.sets} sets` : '',
+        m.gym.volume_kg ? formatWeight(m.gym.volume_kg) : '',
+        m.gym.duration_min != null ? `${m.gym.duration_min} min` : '',
+      ]
+        .filter(Boolean)
+        .join(' · ');
       rows.push(
         `<div class="chart-tooltip-row"><span class="dot dot-gym"></span><span>Gym RPE <strong style="color:${gColor}">${m.gym.rpe}</strong>/10</span></div>` +
-          (splitHtml ? `<div class="chart-tooltip-sub">${splitHtml}</div>` : '')
+          (splitHtml ? `<div class="chart-tooltip-sub">${splitHtml}</div>` : '') +
+          (gymVol ? `<div class="chart-tooltip-sub">${escapeHtml(gymVol)}</div>` : '')
       );
     }
 
@@ -475,6 +643,14 @@ function renderTrendChart(days) {
         .map((p) => `${escapeHtml(p.label)} <strong style="color:${painColor(p.value)}">${p.value}</strong>/10`)
         .join(', ');
       rows.push(`<div class="chart-tooltip-row"><span class="dot dot-pain"></span><span>${painBits}</span></div>`);
+    }
+
+    const checkin = m.day.checkin || {};
+    const checkinBits = [];
+    if (checkin.sleep_h != null) checkinBits.push(`Sleep ${checkin.sleep_h}h`);
+    if (checkin.rested != null) checkinBits.push(`Rested ${checkin.rested}/10`);
+    if (checkinBits.length) {
+      rows.push(`<div class="chart-tooltip-row"><span>${escapeHtml(checkinBits.join(' · '))}</span></div>`);
     }
 
     if (!rows.length) {
