@@ -22,7 +22,7 @@
 
 ### Strength & Calisthenics — Current PRs (last 6 months, 68–70 kg BW)
 - **Bench Press**: 110 kg
-- **Weighted Chin-up**: +65 kg
+- **Weighted Chin-up**: +70 kg (2026-12-31, with 3 s top hold)
 - **Weighted Dip**: +65 kg
 - **Weighted Muscle-up**: +22.5 kg
 - **HSPU**: 10 reps
