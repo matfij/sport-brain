@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { execFileSync } from 'node:child_process';
@@ -9,6 +10,7 @@ const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
 const LOGS_DIR = path.join(ROOT_DIR, 'training', 'logs');
 const RAW_DIR = path.join(ROOT_DIR, 'data', 'runs');
+const DOWNLOADS_DIR = path.join(os.homedir(), 'Downloads');
 
 const FIT_EPOCH_MS = Date.UTC(1989, 11, 31, 0, 0, 0);
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -38,7 +40,8 @@ function printHelp() {
 
 Usage:
   npm run import:run -- <file> [options]
-  npm run import:run -- [options]          (auto-picks newest file in data/runs/)
+  npm run import:run -- --downloads [options]  (auto-picks newest Garmin .zip/.fit in ~/Downloads)
+  npm run import:run -- [options]              (auto-picks newest file in data/runs/)
 
 Supported files:
   .fit   Garmin FIT activity file
@@ -47,6 +50,8 @@ Supported files:
   .tcx   Garmin Connect "Export to TCX" XML
 
 Options:
+  --downloads             Pick newest Garmin .zip (containing .fit) or .fit/.tcx in ~/Downloads
+  --dir <path>            Pick newest Garmin file from a specific directory
   --write                 Insert/update the run in training/logs/YYYY/YYYY-MM.md and run build
   --force                 Overwrite existing ### Run on that date (with --write)
   --date YYYY-MM-DD       Override date (useful for Splits CSV which omits date)
@@ -63,6 +68,8 @@ Options:
 function parseArgs(argv) {
   const opts = {
     file: null,
+    downloads: false,
+    dir: null,
     write: false,
     force: false,
     json: false,
@@ -87,6 +94,10 @@ function parseArgs(argv) {
 
     if (arg === '-h' || arg === '--help') {
       opts.help = true;
+    } else if (arg === '--downloads') {
+      opts.downloads = true;
+    } else if (arg === '--dir') {
+      opts.dir = nextVal();
     } else if (arg === '--write') {
       opts.write = true;
     } else if (arg === '--force') {
@@ -128,18 +139,60 @@ function parseArgs(argv) {
   return opts;
 }
 
-function findLatestRawFile() {
-  if (!fs.existsSync(RAW_DIR)) return null;
+function zipContainsFit(filePath) {
+  try {
+    const buf = fs.readFileSync(filePath);
+    let eocdOffset = -1;
+    const minOffset = Math.max(0, buf.length - 65557);
+    for (let i = buf.length - 22; i >= minOffset; i--) {
+      if (buf.readUInt32LE(i) === 0x06054b50) {
+        eocdOffset = i;
+        break;
+      }
+    }
+    if (eocdOffset === -1) return false;
+    const totalEntries = buf.readUInt16LE(eocdOffset + 10);
+    let pos = buf.readUInt32LE(eocdOffset + 16);
+    for (let i = 0; i < totalEntries; i++) {
+      if (pos + 46 > buf.length || buf.readUInt32LE(pos) !== 0x02014b50) break;
+      const nameLen = buf.readUInt16LE(pos + 28);
+      const extraLen = buf.readUInt16LE(pos + 30);
+      const commentLen = buf.readUInt16LE(pos + 32);
+      const name = buf.toString('utf8', pos + 46, pos + 46 + nameLen);
+      if (name.toLowerCase().endsWith('.fit')) return true;
+      pos += 46 + nameLen + extraLen + commentLen;
+    }
+    return false;
+  } catch {
+    return false;
+  }
+}
+
+function findLatestRawFile(searchDir = RAW_DIR, { strictGarmin = false } = {}) {
+  if (!fs.existsSync(searchDir)) return null;
+  const allowedExts = strictGarmin ? new Set(['.zip', '.fit', '.tcx']) : SUPPORTED_EXTS;
   const candidates = fs
-    .readdirSync(RAW_DIR, { withFileTypes: true })
-    .filter((e) => e.isFile() && SUPPORTED_EXTS.has(path.extname(e.name).toLowerCase()))
+    .readdirSync(searchDir, { withFileTypes: true })
+    .filter((e) => e.isFile() && allowedExts.has(path.extname(e.name).toLowerCase()))
     .map((e) => {
-      const fullPath = path.join(RAW_DIR, e.name);
+      const fullPath = path.join(searchDir, e.name);
       const stat = fs.statSync(fullPath);
-      return { fullPath, mtimeMs: stat.mtimeMs };
+      return { fullPath, ext: path.extname(e.name).toLowerCase(), mtimeMs: stat.mtimeMs };
     })
     .sort((a, b) => b.mtimeMs - a.mtimeMs);
-  return candidates[0]?.fullPath ?? null;
+
+  if (!strictGarmin) {
+    return candidates[0]?.fullPath ?? null;
+  }
+
+  for (const c of candidates) {
+    if (c.ext === '.zip') {
+      if (zipContainsFit(c.fullPath)) return c.fullPath;
+    } else {
+      return c.fullPath;
+    }
+  }
+  return null;
 }
 
 // ============================================================================
@@ -1017,12 +1070,25 @@ function main() {
     return;
   }
 
-  let filePath = opts.file ? path.resolve(opts.file) : findLatestRawFile();
+  let filePath = null;
+  let searchLabel = path.relative(ROOT_DIR, RAW_DIR);
+  if (opts.file) {
+    filePath = path.resolve(opts.file);
+  } else if (opts.dir) {
+    const targetDir = path.resolve(opts.dir);
+    searchLabel = targetDir;
+    filePath = findLatestRawFile(targetDir, { strictGarmin: true });
+  } else if (opts.downloads) {
+    searchLabel = DOWNLOADS_DIR;
+    filePath = findLatestRawFile(DOWNLOADS_DIR, { strictGarmin: true });
+  } else {
+    filePath = findLatestRawFile(RAW_DIR);
+  }
   if (!filePath) {
     console.error(
-      `Error: No input file specified and no .fit/.zip/.csv/.tcx file found in ${path.relative(ROOT_DIR, RAW_DIR)}.`
+      `Error: No input file specified and no Garmin activity file found in ${searchLabel}.`
     );
-    console.error('Run with --help for usage.');
+    console.error('Run with --help for usage (or pass --downloads to scan ~/Downloads).');
     process.exit(1);
   }
   if (!fs.existsSync(filePath)) {
