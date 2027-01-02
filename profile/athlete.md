@@ -1,7 +1,9 @@
 # Athlete Profile
 
 ## Overview
-- **Body weight**: ~70 kg (68–70 kg range)
+- **Birth date**: 1997-11-14
+- **Height / Body weight**: 184 cm | ~70 kg (68–70 kg range)
+- **Resting HR**: Low 40s bpm (on a well-rested day)
 - **Work & hobbies**: Desk/mental work; plays guitar and piano (note: grip/forearm & posture awareness)
 - **Priorities**: Recovery, athletic performance, and long-term health
 - **Wearables**: Owns a Garmin watch for running/GPS, prefers not to wear it 24/7 — rely on rough sleep duration and subjective restedness rather than watch sleep metrics.
@@ -12,6 +14,13 @@
   - Sunday: rest, very easy shakeout run, or light random activity.
 - **Gym / Calisthenics (2 sessions/week)** — self-programmed, mixing weighted calisthenics and barbell/dumbbell work.
   - Preferred days: **Monday & Thursday** (training with friends — keep these days whenever possible for the social/motivation boost).
+
+## Daily Habits & Routine
+- **Morning**: Black coffee + light full-body joint warm-up (circling all joints) + ~10 min piano practice.
+- **During the day**: Regular hanging from the pull-up bar (sometimes with rotations) — *note: follow lower-back guardrails during any acute flare*.
+- **After every meal**: 12 slow squats for digestion / glucose clearance.
+- **Afternoon**: ~20 min nap after dinner (following the post-meal squats).
+- **Evening / post-workout routine**: Shower → post-workout meal → ~45 min coding → ~1 hr guitar practice → supper → 12 slow squats → ~20 min piano → sleep.
 
 ## Performance Benchmarks
 
@@ -28,6 +37,8 @@
 - **HSPU**: 10 reps
 
 ### Strength & Calisthenics — Historic PRs (67–68 kg BW)
+- **One-Arm Pull-up**: 1 rep (late gymnasium / early high school)
+- **Push-ups**: 100 consecutive reps (late gymnasium / early high school)
 - **Bench Press**: 120 kg (68 kg BW, ~7 years ago)
 - **Front Lever Hold**: 12 s (67 kg BW, ~3 years ago)
 - **Front Lever Pull-ups**: 4 reps (67 kg BW, ~3 years ago)
@@ -47,12 +58,16 @@
 - **Arms**: Bicep curls (15 kg) / Tricep kickbacks (12 kg), 3x8–12.
 - **Default Rest Periods**: ~2–3 min between harder/compound sets (back, chest, legs); ~1 min between smaller isolation sets (biceps, triceps).
 
-## Near-Term Goals (Late 2026 → 2027)
-1. **Through Dec 31, 2026**: Complete shoulder deload (no push exercises), maintain running volume and pull/leg work.
-2. **Starting Jan 2027 (Calisthenics Shift)**:
+## Equipment & Gear
+- **Home**: Pull-up bar (with neutral grip option), gymnastic rings (usable for dips only due to limited space), high dip bar, parallettes, 2 resistance bands (light, medium), yoga mat.
+- **Running shoes**: 2 regular rotation pairs (slower/easy vs. faster workouts) + 1 carbon-plated pair reserved for shorter races (5k–10k only — avoids for HM+ due to high lower-leg load).
+
+## Near-Term Goals (2027)
+1. **Shoulder return-to-push (Jan 2027)**: Transition cautiously out of the Dec 2026 deload; re-test on first Jan gym session while still avoiding dips and balance-unpredictable handstand pushing (simple HS holds only if pain-free) until 0–1/10.
+2. **Calisthenics Shift (2027)**:
    - Re-build **Front Lever** strength
    - Progress toward **90-degree HSPU** (only once shoulder is 100% pain-free)
    - Build **Weighted Muscle-ups**
    - Achieve first **Back Lever Pull-up**
    - Build **Pistol Squats** (full-ROM leg strength + ankle/hip flexibility)
-3. **Running**: Consistent progression under Jakub's 4-session/week plan while managing winter conditions and gym interference.
+3. **Running**: Steady year-round progression under Jakub's 4-session/week plan while managing winter conditions and gym interference. Nice-to-have 2027 milestones: **sub-40:00 10 km** and **sub-1:30:00 Half Marathon**.

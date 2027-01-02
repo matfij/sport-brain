@@ -5,11 +5,14 @@ This file captures long-term athletic background, multi-year volume trends, and 
 ---
 
 ## Early Athletic Background (Primary School → 2022)
-> *(Placeholder — sketch rough sports history, calisthenics/gym phases, running start, and notable past experiences here.)*
 
-- **Primary / Secondary school**: *(TBD)*
-- **Calisthenics & strength foundation (~2019–2023)**: Built high relative strength at 67–68 kg BW (120 kg bench press ~7 years ago; advanced static & dynamic calisthenics skills ~3 years ago: 12 s front lever, 4 front lever pull-ups, 16 s human flag, 5 s straddle planche, 2 straddle planche presses, 12 HSPU, 16 muscle-ups).
-- **Transition to structured running (late 2022 → present)**: Started consistent Garmin-tracked running in Dec 2022, completing first marathon in April 2023 and steadily raising annual mileage while maintaining 2x/week strength/calisthenics.
+- **Early primary school**: Swimming ~2x/week (youth section).
+- **Late primary school – early gymnasium**: Karate ~2x/week (reached 4th kyu — 2nd blue belt in the old PZKT grading system).
+- **Primary school – high school (general aerobic/outdoor base)**: Frequent long weekend walks and cycling trips (~once every 2 weeks during the school year, more often during summer holidays).
+- **Late gymnasium – early high school**: Home bodyweight training focused mainly on pull-ups and push-ups; achieved first **one-arm pull-up** and **100 consecutive push-ups**.
+- **Late high school – university (from 2015)**: Started gym training — initially hypertrophy-focused, shifting toward strength during university (peaked at 120 kg bench press at 68 kg BW), then transitioning into calisthenics.
+- **Calisthenics & strength peak (~2019–2023)**: Built high relative strength at 67–68 kg BW (12 s front lever, 4 front lever pull-ups, 16 s human flag, 5 s straddle planche, 2 straddle planche presses, 12 HSPU, 16 muscle-ups).
+- **Structured running & cycling (late 2022 → present)**: Started consistent Garmin-tracked running in Dec 2022, completing first marathon in April 2023 and steadily raising annual mileage while maintaining 2x/week strength/calisthenics. Also increased cycling in 2023–2025 (258 km in 2023, 667 km in 2024, 421 km across 60 rides in 2025), highlighted by a **128.8 km** ride on 2024-07-20 (~18–20 km/h, 613 m elev gain) and a **113.1 km** ride on 2024-08-25 (~20 km/h).
 
 ---
 

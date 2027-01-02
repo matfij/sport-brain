@@ -18,7 +18,8 @@ concise coaching feedback plus actionable tips for the upcoming session.
 ## Workflow
 
 ### 1. Locate & Parse the Garmin Export
-Use `scripts/import-garmin-run.mjs` (exposed as `npm run import:run`):
+Use [import-garmin-run.mjs](./scripts/import-garmin-run.mjs) (exposed as
+`npm run import:run`):
 
 - **Default source (no path given)**: Scan the user's `Downloads` folder
   (`C:\Users\mateu\Downloads\` / `~/Downloads`) for the newest Garmin `.zip`

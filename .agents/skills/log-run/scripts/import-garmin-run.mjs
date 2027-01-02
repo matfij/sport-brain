@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const ROOT_DIR = path.resolve(__dirname, '..');
+const ROOT_DIR = path.resolve(__dirname, '../../../..');
 const LOGS_DIR = path.join(ROOT_DIR, 'training', 'logs');
 const RAW_DIR = path.join(ROOT_DIR, 'data', 'runs');
 const DOWNLOADS_DIR = path.join(os.homedir(), 'Downloads');
@@ -1152,7 +1152,7 @@ function main() {
   if (opts.write) {
     const logPath = writeRunToMonthlyLog(finalDate, runLines, opts.force);
     console.log(`Wrote ### Run for ${finalDate} (${weekday}) to ${path.relative(ROOT_DIR, logPath)}`);
-    execFileSync(process.execPath, [path.join(__dirname, 'build-data.mjs')], {
+    execFileSync(process.execPath, [path.join(ROOT_DIR, 'scripts', 'build-data.mjs')], {
       cwd: ROOT_DIR,
       stdio: 'inherit',
     });

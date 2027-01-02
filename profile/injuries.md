@@ -4,17 +4,16 @@
 
 ## Active Issues
 
-### 1. Shoulder Strain (Push-Related) — ACTIVE DELOAD
+### 1. Shoulder Strain (Push-Related) — CAUTIOUS RE-ENTRY (JAN 2027)
 - **Started**: Early–mid December 2026, following strong bench press progression (110 kg @ 68 kg BW) and sustained high pushing intensity.
 - **Symptoms**: Similar pattern to the strain ~1 year ago; felt in dips and most pushing movements, even bodyweight push-ups.
-- **Current protocol (through Dec 31, 2026)**:
-  - **Eliminate all pushing** (bench press, dips, push-ups, HSPU, overhead press, planche work).
+- **Progress check (2027-01-02)**: Clear improvement after Dec deload — cobra push-ups dropped from **5–6/10 after 3–4 reps** (~2 weeks prior) to **2–3/10 after 10 reps**. Proper assessment planned on first January gym session.
+- **Current protocol (Early Jan 2027)**:
   - Keep pain-free pulling, legs, core, and running.
-  - Re-introduce rotator cuff / scapular stability work (external rotations, face pulls, band pull-aparts, scapular control).
+  - Continue rotator cuff / scapular stability work (external rotations, face pulls, band pull-aparts, scapular control).
+  - **Still avoid** high-risk pushing (**dips**) and balance-unpredictable overhead/handstand pushing (**HSPU / 90° HSPU** — simple HS holds only if pain-free).
+  - Re-enter light, controlled pushing gradually (isometrics / pain-free tempo ROM) only once discomfort stays ≤ 1–2/10 during and the morning after.
   - Consider repeating curcumin + collagen if helpful, though load management / deload was the main recovery driver previously.
-- **Return-to-push criteria (Jan 2027)**:
-  - `shoulder_pain` at 0–1/10 in daily life and warm-up.
-  - Re-enter gradually (isometrics / light tempo / pain-free ROM first) before loading dips, bench, or 90° HSPU.
 
 ## Historical Issues & Permanent Guardrails
 

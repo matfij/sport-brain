@@ -5,17 +5,17 @@
 - **Recent extra-carb additions significantly reduced fatigue** — underfueling carbohydrates for 60–80 km/week running + 2x/week strength was a primary bottleneck. Protect carb intake on high-volume and quality-run days.
 
 ## Baseline Daily Meals
-- **Breakfast**: 200 g quark (twaróg), 1 large egg, 45 g nuts, 2 slices rye sourdough bread with passata & ~20 g olive oil **+ ~75 g muesli with skyr/yogurt**
-- **Dinner (Obiad)**: 225 g boiled meat, 100 g dry buckwheat groats, 200 g sauerkraut **+ ~50 g pasta or slice of bread**
+- **Breakfast**: 200 g greek yoghurt/quark/skyr with museli ~75g, ~50 g nuts, 2 slices rye sourdough bread with passata & ~20 g olive oil 
+- **Dinner**: 225 g boiled meat, 100 g dry buckwheat groats, 200 g sauerkraut **+ ~50 g pasta or slice of bread**
 - **Post-workout**: Thick slice of bread, ~40 g peanut butter, 1 apple, ~300 ml plain kefir/buttermilk
-- **Supper (Kolacja)**: 3–4 eggs, 500+ g vegetables **+ ~50 g slice of bread with ~20 g butter**
+- **Supper**: 3–4 eggs, 500+ g vegetables **+ ~50 g slice of bread with ~20 g butter**
 - *(Previous ~30 g quark bar snack was dropped after adding the extra carbs above.)*
 
 ### Typical Rotations
-- **Meat**: Turkey, pork, duck; occasional steak (usually boiled in plenty of water). Liver ~1x every 2 weeks.
-- **Legumes**: ~1x/week tofu, chickpeas, and peas instead of meat.
-- **Vegetables**: Rotation of carrots, broccoli, cauliflower, tomatoes, parsley root, mushrooms, bell pepper, celery, beetroot.
-- **Fruit**: Apple consistently post-workout.
+- **Meat**: Turkey, pork, duck; occasional steak (always boiled). Liver ~1x every 2 weeks.
+- **Legumes**: 1-2x/week tofu, chickpeas, and peas instead of meat.
+- **Vegetables**: Rotation of carrots, broccoli, cauliflower, tomatoes, parsley root, mushrooms, bell pepper, radish, celery, beetroot.
+- **Fruit**: Apple/pear/banana/orange consistently post-workout.
 
 ## Baseline Daily Drinks & Caffeine Timing
 1. **Wake-up**: Black coffee (~250 ml, plain)
@@ -38,6 +38,10 @@
 - **Creatine**: 6–8 g daily
 - **Vitamin D**: 4,000–6,000 IU daily (winter)
 - **Caffeine**: Daily coffee & green tea (see drink schedule above)
+
+## Intra-Run Fueling & Hydration
+- Naturally low-intake ("camel" style) during runs: does not eat during training runs (rarely runs >20 km currently; only used intra-run carbs for full marathon in the past) and has raced up to HM without fluids.
+- Deliberately forces hydration on longer runs when combined with high intensity or hot weather.
 
 ## 80/20 Daily Tracking Rule
 Don't log every ingredient daily. Because baseline meals are stable, log only **deviations + satiety** in the monthly log:

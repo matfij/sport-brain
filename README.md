@@ -9,7 +9,7 @@ Personal training hub for running + weighted calisthenics/gym: structured monthl
   - `plans/` — [macrocycle.md](training/plans/macrocycle.md) and weekly plans (`plans/weeks/YYYY-WXX.md`).
   - `templates/` — fixed-shape templates for monthly logs and weekly plans.
 - `dashboard/` — Static HTML dashboard (open `dashboard/index.html` locally; deployed via GitHub Pages). `data.json` / `data.js` are generated.
-- `scripts/` — Zero-dependency Node.js (ESM) parser, validator, dataset builder, and Garmin run importer.
+- `scripts/` — Zero-dependency Node.js (ESM) parser, validator, and dataset builder.
 - `data/` — Private local files (Garmin export, single-run drops, form-check videos). Gitignored.
 
 See [AGENTS.md](AGENTS.md) for the full tree, agent rules, and workflows, and [IDEAS.md](IDEAS.md) for the backlog.

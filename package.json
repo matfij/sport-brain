@@ -7,7 +7,7 @@
   "scripts": {
     "validate": "node scripts/parse-logs.mjs --validate",
     "build": "node scripts/build-data.mjs",
-    "import:run": "node scripts/import-garmin-run.mjs",
+    "import:run": "node .agents/skills/log-run/scripts/import-garmin-run.mjs",
     "compress:video": "node .agents/skills/form-check/scripts/compress-video.mjs"
   },
   "devDependencies": {

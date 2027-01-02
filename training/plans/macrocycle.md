@@ -1,15 +1,16 @@
 # Macrocycle & Training Phases
 
 ## Phase 1: Shoulder Deload & Base Maintenance (Mid-Dec – Dec 31, 2026)
-- **Status**: Active
+- **Status**: Complete → transitioning cautiously into Phase 2 (2027-01-02 check: cobra push-ups improved from 5–6/10 after 3–4 reps to 2–3/10 after 10 reps).
 - **Running**: Follow Jakub's 4 weekly sessions (adapt pace → effort/RPE when snow, ice, or strong wind hits).
 - **Gym (Mon & Thu)**:
   - **Zero push exercises** (no bench, dips, push-ups, HSPU, OHP).
   - Maintain pulling strength (weighted pull-ups/chin-ups, pain-free front lever progressions; pause back lever while shoulder is irritated), full-ROM lighter squats (pistol squat prep) + single-leg calf raises, and safe arms (bicep curls; light cable/kickback only if 100% shoulder-neutral).
   - Add 10 min shoulder prehab (rotator cuff external rotations, scapular control, band pull-aparts).
-- **Exit gate**: `shoulder_pain` consistently 0–1/10 in daily life and warm-ups before re-introducing pushing in January.
+- **Exit gate**: `shoulder_pain` consistently 0–1/10 in daily life and warm-ups before loading dips or dynamic HS pushing; early Jan keeps dips and balance-unpredictable HS exercises out (simple HS holds only if pain-free).
 
 ## Phase 2: Calisthenics Skill Block + Winter Running Base (Jan – Mar 2027)
+- **Status**: Active (cautious push re-entry)
 - **Primary Strength / Calisthenics Goals**:
   1. **Front Lever**: Rebuild isometric hold & dynamic pulls (tuck / adv. tuck / straddle progressions).
   2. **Back Lever Pull-up**: Build from current 20% RoM + 8 s hold toward first full clean rep.
